@@ -11,7 +11,7 @@
 [![CI](https://github.com/MrDaila007/yandex-constructor-to-gpx/actions/workflows/ci.yml/badge.svg)](https://github.com/MrDaila007/yandex-constructor-to-gpx/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-e27a2e.svg)](LICENSE)
 [![Web](https://img.shields.io/badge/web-GitHub%20Pages-2f5d3a.svg)](https://mrdaila007.github.io/yandex-constructor-to-gpx/?lang=ru)
-[![посещений](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fmrdaila007%2Fycg-site&query=%24.value&label=%D0%BF%D0%BE%D1%81%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B9&color=2f5d3a)](https://mrdaila007.github.io/yandex-constructor-to-gpx/?lang=ru)
+![посещений](https://hits.sh/mrdaila007.github.io/yandex-constructor-to-gpx.svg?label=%D0%BF%D0%BE%D1%81%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B9)
 
 <p>
   <a href="https://mrdaila007.github.io/yandex-constructor-to-gpx/?lang=ru">

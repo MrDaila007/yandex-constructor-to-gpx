@@ -171,7 +171,8 @@
       btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
     });
     if (lastFiles) renderFiles(lastFiles);
-    renderVisits();
+    const badge = document.querySelector("#visit-badge-img");
+    if (badge) badge.alt = t("visits");
   }
 
   function setStatus(text, kind) {
@@ -314,127 +315,6 @@
     if (btn) applyLang(btn.getAttribute("data-lang"));
   });
 
-  const VISITS_API = "https://abacus.jasoncameron.dev";
-  const VISITS_NS = "mrdaila007";
-  const VISITS_KEY = "ycg-site";
-  const VISITS_GET = `${VISITS_API}/get/${VISITS_NS}/${VISITS_KEY}`;
-  let visitCount = null;
-
-  function isLiveSite() {
-    return /(^|\.)github\.io$/i.test(location.hostname);
-  }
-
-  function xmlEsc(text) {
-    return String(text)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function badgeTextWidth(text) {
-    return Math.ceil(
-      Array.from(String(text)).reduce((width, ch) => width + (ch.charCodeAt(0) > 127 ? 8 : 6.6), 0),
-    );
-  }
-
-  function visitBadgeSvg(label, value) {
-    const labelText = String(label);
-    const valueText = String(value);
-    const left = 10 + badgeTextWidth(labelText);
-    const right = 10 + badgeTextWidth(valueText);
-    const width = left + right;
-    const title = xmlEsc(`${labelText}: ${valueText}`);
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20" role="img" aria-label="${title}">
-  <title>${title}</title>
-  <linearGradient id="visit-badge-g" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
-  <clipPath id="visit-badge-r"><rect width="${width}" height="20" rx="3" fill="#fff"/></clipPath>
-  <g clip-path="url(#visit-badge-r)">
-    <rect width="${left}" height="20" fill="#555"/>
-    <rect x="${left}" width="${right}" height="20" fill="#2f5d3a"/>
-    <rect width="${width}" height="20" fill="url(#visit-badge-g)"/>
-  </g>
-  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text x="${left / 2}" y="15" fill="#010101" fill-opacity=".3">${xmlEsc(labelText)}</text>
-    <text x="${left / 2}" y="14">${xmlEsc(labelText)}</text>
-    <text x="${left + right / 2}" y="15" fill="#010101" fill-opacity=".3">${xmlEsc(valueText)}</text>
-    <text x="${left + right / 2}" y="14">${xmlEsc(valueText)}</text>
-  </g>
-</svg>`;
-  }
-
-  function shieldsBadgeUrl(label, value) {
-    if (value == null) {
-      return (
-        "https://img.shields.io/badge/dynamic/json?url=" +
-        encodeURIComponent(VISITS_GET) +
-        "&query=" +
-        encodeURIComponent("$.value") +
-        "&label=" +
-        encodeURIComponent(label) +
-        "&color=2f5d3a"
-      );
-    }
-    return (
-      "https://img.shields.io/badge/" +
-      encodeURIComponent(label) +
-      "-" +
-      encodeURIComponent(value) +
-      "-2f5d3a"
-    );
-  }
-
-  function renderVisits() {
-    const wrap = document.querySelector("#visits");
-    if (!wrap) return;
-    const label = t("visits");
-    if (visitCount != null) {
-      wrap.innerHTML = visitBadgeSvg(label, visitCount);
-      return;
-    }
-    let img = wrap.querySelector("#visit-badge-img");
-    if (!img) {
-      wrap.innerHTML = "";
-      img = document.createElement("img");
-      img.id = "visit-badge-img";
-      img.className = "visit-badge";
-      img.height = 20;
-      wrap.append(img);
-    }
-    img.alt = label;
-    img.src = shieldsBadgeUrl(label);
-  }
-
-  async function loadVisits() {
-    let counted = false;
-    try {
-      counted = sessionStorage.getItem("ycg-visit") === "1";
-    } catch (_err) {
-      /* ignore */
-    }
-    const shouldHit = isLiveSite() && !counted;
-    try {
-      const resp = await fetch(`${VISITS_API}/${shouldHit ? "hit" : "get"}/${VISITS_NS}/${VISITS_KEY}`, {
-        cache: "no-store",
-      });
-      if (!resp.ok) return;
-      const data = await resp.json();
-      const value = Number(data && data.value);
-      if (!Number.isFinite(value) || value < 1) return;
-      visitCount = value;
-      renderVisits();
-      if (shouldHit) {
-        try {
-          sessionStorage.setItem("ycg-visit", "1");
-        } catch (_err) {
-          /* ignore */
-        }
-      }
-    } catch (_err) {
-      /* visit count is optional */
-    }
-  }
-
   setupBookmarklet();
   applyLang(detectLang());
-  loadVisits();
 })();
