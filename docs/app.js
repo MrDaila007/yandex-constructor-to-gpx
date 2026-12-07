@@ -33,6 +33,7 @@
       downloadAll: "Download all GPX",
       drop: "Or drop a saved map HTML/JSON file.",
       foot: "Static page; URL import goes through a CORS proxy to Yandex.",
+      visits: "visits",
       dragHint: "Drag the “Yandex → GPX” button onto the bookmarks bar, then open the Yandex map and click the bookmark.",
       copied:
         "Copied. Create a bookmark named “Yandex → GPX” and paste javascript:… into the URL field. Then open the Yandex map.",
@@ -78,6 +79,7 @@
       downloadAll: "Скачать все GPX",
       drop: "Или перетащи сохранённый HTML/JSON карты.",
       foot: "Страница статическая; импорт по ссылке идёт через CORS-прокси к Яндексу.",
+      visits: "посещений",
       dragHint: "Перетащи кнопку «Яндекс → GPX» на панель закладок, затем открой карту Яндекса и нажми закладку.",
       copied:
         "Скопировано. Создай закладку с именем «Яндекс → GPX» и вставь javascript:… в поле адреса. Потом открой карту Яндекса.",
@@ -169,6 +171,7 @@
       btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
     });
     if (lastFiles) renderFiles(lastFiles);
+    renderVisits();
   }
 
   function setStatus(text, kind) {
@@ -311,6 +314,54 @@
     if (btn) applyLang(btn.getAttribute("data-lang"));
   });
 
+  const VISITS_API = "https://abacus.jasoncameron.dev";
+  const VISITS_NS = "mrdaila007";
+  const VISITS_KEY = "ycg-site";
+  let visitCount = null;
+
+  function isLiveSite() {
+    return /(^|\.)github\.io$/i.test(location.hostname);
+  }
+
+  function renderVisits() {
+    const wrap = document.querySelector("#visits");
+    const countEl = document.querySelector("#visit-count");
+    if (!wrap || !countEl || visitCount == null) return;
+    countEl.textContent = visitCount.toLocaleString(lang === "ru" ? "ru-RU" : "en-US");
+    wrap.hidden = false;
+  }
+
+  async function loadVisits() {
+    let counted = false;
+    try {
+      counted = sessionStorage.getItem("ycg-visit") === "1";
+    } catch (_err) {
+      /* ignore */
+    }
+    const shouldHit = isLiveSite() && !counted;
+    try {
+      const resp = await fetch(`${VISITS_API}/${shouldHit ? "hit" : "get"}/${VISITS_NS}/${VISITS_KEY}`, {
+        cache: "no-store",
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const value = Number(data && data.value);
+      if (!Number.isFinite(value) || value < 1) return;
+      visitCount = value;
+      renderVisits();
+      if (shouldHit) {
+        try {
+          sessionStorage.setItem("ycg-visit", "1");
+        } catch (_err) {
+          /* ignore */
+        }
+      }
+    } catch (_err) {
+      /* visit count is optional */
+    }
+  }
+
   setupBookmarklet();
   applyLang(detectLang());
+  loadVisits();
 })();
