@@ -19,9 +19,11 @@ class SiteVisitCounterTests(unittest.TestCase):
     def test_page_footer_has_visit_slot(self) -> None:
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="visits"', html)
-        self.assertIn('id="visit-count"', html)
+        self.assertIn('id="visit-badge-img"', html)
+        self.assertIn("img.shields.io/badge/dynamic/json", html)
         js = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
         self.assertIn('VISITS_KEY = "ycg-site"', js)
+        self.assertIn("visitBadgeSvg", js)
         self.assertIn('shouldHit ? "hit" : "get"', js)
 
 
