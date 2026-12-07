@@ -12,7 +12,7 @@ Yandex has no official GPX export for published Constructor maps. This tool read
 [![License: MIT](https://img.shields.io/badge/license-MIT-e27a2e.svg)](LICENSE)
 [![Web](https://img.shields.io/badge/web-GitHub%20Pages-2f5d3a.svg)](https://mrdaila007.github.io/yandex-constructor-to-gpx/)
 [![Python](https://img.shields.io/badge/CLI-Python%203.10%2B-3776ab.svg)](#cli)
-[![visits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fmrdaila007%2Fycg-site&query=%24.value&label=visits&color=2f5d3a)](https://mrdaila007.github.io/yandex-constructor-to-gpx/)
+![visits](https://hits.sh/mrdaila007.github.io/yandex-constructor-to-gpx.svg?label=visits)
 
 <p>
   <a href="https://mrdaila007.github.io/yandex-constructor-to-gpx/">
