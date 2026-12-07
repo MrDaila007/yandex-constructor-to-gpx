@@ -587,16 +587,17 @@ button:disabled {
   color: var(--gold);
 }
 
-.visits:not([hidden]) {
+.visits {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  font-variant-numeric: tabular-nums;
+  align-items: center;
+  line-height: 0;
 }
 
-.visits strong {
-  color: var(--gold);
-  font-weight: 600;
+.visits img,
+.visits svg {
+  display: block;
+  height: 20px;
+  width: auto;
 }
 
 @media (max-width: 860px) {
