@@ -587,6 +587,18 @@ button:disabled {
   color: var(--gold);
 }
 
+.visits:not([hidden]) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.visits strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
 @media (max-width: 860px) {
   .hero,
   .stage {
